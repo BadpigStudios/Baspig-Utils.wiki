@@ -1,4 +1,4 @@
-## The library simplifies how the trim desing is registered, but NOT how the ITEM is regitered
+## The library simplifies how the trim desing is register, but NOT how the ITEM is register
 
 This is how you must declare your item, replacing NAME by your trim name (The full constant name can be shorter):
 ```
