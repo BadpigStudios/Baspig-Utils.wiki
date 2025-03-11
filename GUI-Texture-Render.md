@@ -7,13 +7,22 @@ GuiTexture.renderBackgroundOpaque(context,
 
 ## Opaque Custom Size Background Image Render
 ```
-GuiTexture.renderBackgroundOpaque(context, 
+ GuiTexture.renderBackgroundOpaque(context, 
+        YOU_MOD_ID, "gui/my_background_image", 
+        startX, startY, 
+        maxX, maxY);
+```
+
+
+## Opaque Background Image Render
+```
+GuiTexture.renderBackground(context, 
         YOU_MOD_ID, "gui/my_background_image");
 ```
 
 ## Opaque Custom Size Background Image Render
 ```
- GuiTexture.renderBackgroundOpaque(context, 
+ GuiTexture.renderBackground(context, 
         YOU_MOD_ID, "gui/my_background_image", 
         startX, startY, 
         maxX, maxY);
