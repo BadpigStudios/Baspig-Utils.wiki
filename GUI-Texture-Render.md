@@ -14,13 +14,13 @@ GuiTexture.renderBackgroundOpaque(context,
 ```
 
 
-## Opaque Background Image Render
+## Background Image Render
 ```
 GuiTexture.renderBackground(context, 
         YOU_MOD_ID, "gui/my_background_image");
 ```
 
-## Opaque Custom Size Background Image Render
+## Custom Size Background Image Render
 ```
  GuiTexture.renderBackground(context, 
         YOU_MOD_ID, "gui/my_background_image", 
