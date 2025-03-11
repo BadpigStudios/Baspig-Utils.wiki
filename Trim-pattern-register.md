@@ -30,7 +30,7 @@ public static void registerModItems() {
 ```
 ### 🔧 This is how you must register the pattern AFTER regiter the base item
 ```
-new TrimPattern(MOD_ID, "ender", ModItems.EXAMPLE_ITEM, false);
+new TrimPattern(MOD_ID, "ender", ModItems.EXAMPLE_ITEM);
 ```
 ### ✅ Finally your pattern is registered
 
