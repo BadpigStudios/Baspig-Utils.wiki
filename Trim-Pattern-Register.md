@@ -91,16 +91,17 @@ Inside this file you need to put:
   "asset_id": "your_mod:name", //change "name" to your pattern name
   "decal": false,
   "description": { //the translate key for the pattern
-    "translate": "trim_pattern.more_armor_trims.beast_armor_trim_smithing_template"
+    "translate": "trim_pattern.more_armor_trims.storm_armor_trim_smithing_template"
   },
   "template_item": "your_mod:name_armor_trim_smithing_template" //id of the trim template base item
 }
 
 ```
-And for the last step you need to put the translate key in you lang file
+And for the last step you need to put both, item and pattern translate key in you lang file
 
 ```
-trim_pattern.more_armor_trims.storm_armor_trim_smithing_template": "Storm Armor Trim"
+"trim_pattern.more_armor_trims.storm_armor_trim_smithing_template": "Name Armor Trim"
+"item.more_armor_trims.storm_armor_trim_smithing_template": "Name Armor Trim"
 ```
 
 ### ✅ Finally your pattern is registered
