@@ -1,4 +1,4 @@
-This is the Implementation of an easier creative inventory register.
+## This is the Implementation of an easier creative inventory register.
 
 You can call it from your main mod class and it don't need to be in the items class, make you sure you call it.
 ```
