@@ -29,4 +29,4 @@ public static void registerModItems() {
 }
 ```
 
-To add this to an Creative Inventory Tab you must see Group Tab Register.
+To add this to an Creative Inventory Tab you must see [Group Tab Register](https://github.com/BadpigStudios/Baspig-Utils/wiki/Group-Inventory-Tab-Register).
