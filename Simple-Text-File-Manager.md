@@ -16,7 +16,7 @@ TextFile.create(path, fileName);
 ```
 
 
-### Create text file with path
+### Write text file
 ```
 String fileName = "world_season";
 String textToWrite = "world_season";
@@ -25,7 +25,7 @@ boolean append = false;
 TextFile.writer(fileName,textToWrite, append); //"config/" folder by default
 ```
 
-### Create text file with path
+### Write text file with path
 ```
 String path = "world_season";
 String fileName = "world_season";
@@ -35,7 +35,7 @@ boolean append = false;
 TextFile.writer(path, fileName,textToWrite, append);
 ```
 
-### Create text file with path
+### Read text file
 ```
 String fileName = "world_season";
         
@@ -44,7 +44,7 @@ Baspig_utils.LOGGER.info(
 );
 ```
 
-### Create text file with path
+### Read text file with path
 ```
 String path = "world_season";
 String fileName = "world_season";
