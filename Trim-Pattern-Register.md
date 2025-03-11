@@ -100,7 +100,7 @@ Inside this file you need to put:
 And for the last step you need to put both, item and pattern translate key in you lang file
 
 ```
-"trim_pattern.more_armor_trims.storm_armor_trim_smithing_template": "Name Armor Trim"
+"trim_pattern.more_armor_trims.storm": "Name Armor Trim"
 "item.more_armor_trims.storm_armor_trim_smithing_template": "Name Armor Trim"
 ```
 
