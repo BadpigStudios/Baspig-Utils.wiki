@@ -13,7 +13,7 @@ BlockEvents.onBlockDestroyed(
     ExtraItemTags.NO_TOOL_LEVEL,
 
     /// Optional arguments in order
-    chance, amount, randomDrops, minDrop);
+    chance, amount, randomDrops, minDrops);
 
 ///Example
 
@@ -92,4 +92,17 @@ ItemEvents.removeItemInHand(
         player,
         hand,
         (byte) 64); //As "byte" you can remove the entire stack
+```
+
+## Item Events
+### spawnItemOnEntityDeath
+Similar arguments like "onBlockDestroyed"
+```
+EntityEvents.spawnItemOnEntityDeath(EntityType.CREEPER,
+        Items.DIAMOND, rate, amount, randomDrops, minDrops);
+
+///Example
+EntityEvents.spawnItemOnEntityDeath(EntityType.CREEPER,
+        Items.DIAMOND, 50, 2, true, 1);
+
 ```
