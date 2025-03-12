@@ -42,6 +42,30 @@ BlockEvents.explode(
     world,
     pos.getX(),pos.getY(),pos.getZ(),
     explosionPower,
-    createFire, RSBwW,
+    createFire, replaceSourceBlockWithAir,
     World.ExplosionSourceType.BLOCK);
+```
+
+### isRaining
+It checks some world conditions to determine if its raining on the block
+```
+boolean set_slippery_ground = //Example variable declaration
+    BlockEvents.isRaining(world, pos);
+```
+Also, it checks if the 3 conditions match as you argument
+```
+boolean set_slippery_ground =
+    BlockEvents.isRaining(world, pos, 
+    isRaining, 
+    skyVisible, 
+    biomeHasPrecipitation);
+
+///Example
+boolean set_slippery_ground =
+    BlockEvents.isRaining(world, pos, 
+    true, 
+    true, 
+    false);
+///In this case, set_slippery_ground will be true if the 3 conditions are 
+///the same in the world and block pos
 ```
