@@ -5,7 +5,7 @@
 You can call it from your main mod class and it don't need to be in the items class, make you sure you call it.
 ```
 GroupTabRegister.create(YOU_MOD_ID, 
-    "important_items",
+    "item_group.your_mod_id.important_item_tab", // put the same translate key in your lang file
     Items.ACACIA_PLANKS, //Display item of the tab
 
     List.of(Items.ACACIA_PLANKS.getDefaultStack(), //actual items into the tab
