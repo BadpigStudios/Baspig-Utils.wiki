@@ -1,0 +1,47 @@
+## Block Events
+
+### onBlockDestroyed
+It needs a Block, Item, and Tag for the tool.
+
+Also you can specify _drop_, _chance_, _amount_ and _minDrop_. And _randomDrops_ for dropping random amount of items between _amount_ and _minDrop_
+```
+BlockEvents.onBlockDestroyed(
+
+    /// Required arguments
+    Blocks.BONE_BLOCK,
+    Items.AMETHYST_BLOCK,
+    ExtraItemTags.NO_TOOL_LEVEL,
+
+    /// Optional arguments in order
+    chance, amount, randomDrops, minDrop);
+
+///Example
+
+BlockEvents.onBlockDestroyed(
+    Blocks.BONE_BLOCK,
+    Items.BONE_MEAL,
+    ExtraItemTags.NO_TOOL_LEVEL,
+    100, 3, true, 1);
+```
+
+### explode
+This is a simple function to explode at a specific position.
+
+Only the first 3 arguments are fully required 
+```
+BlockEvents.explode(
+    world, 
+    pos, 
+    explosionPower, 
+    createFire, replaceSourceBlockWithAir, 
+    World.ExplosionSourceType.BLOCK);
+```
+It also have free x,y,z positions
+```
+BlockEvents.explode(
+    world,
+    pos.getX(),pos.getY(),pos.getZ(),
+    explosionPower,
+    createFire, RSBwW,
+    World.ExplosionSourceType.BLOCK);
+```
