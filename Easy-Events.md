@@ -49,7 +49,8 @@ BlockEvents.explode(
 ### isRaining
 It checks some world conditions to determine if its raining on the block
 ```
-boolean set_slippery_ground = //Example variable declaration
+///Example variable declaration
+boolean set_slippery_ground = 
     BlockEvents.isRaining(world, pos);
 ```
 Also, it checks if the 3 conditions match as you argument
@@ -68,4 +69,27 @@ boolean set_slippery_ground =
     false);
 ///In this case, set_slippery_ground will be true if the 3 conditions are 
 ///the same in the world and block pos
+```
+
+## Item Events
+### createWorldItem
+```
+ItemEvents.createWorldItem(
+    world, //World where the entity will be created
+    pos, //Entity position
+    Items.BELL.getDefaultStack()); //Item to spawn, as ItemStack
+```
+
+### removeItemInHand
+```
+ItemEvents.removeItemHand(
+        player, //Player to remove the item
+        hand); //It will remove any item by 1
+```
+Also it can remove more than 1 item
+```
+ItemEvents.removeItemInHand(
+        player,
+        hand,
+        (byte) 64); //As "byte" you can remove the entire stack
 ```
