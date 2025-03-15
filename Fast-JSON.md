@@ -1,0 +1,143 @@
+# Easy JSON management
+It's a easy way to -write, -replace(only for values) and -delete JSON files
+
+### It's important to check that the keys and values ​​are assigned correctly.
+
+### Write 
+
+You can create a json file just asigning a list of String values for key names, and a variable list for its value (String, Int, Boolean, Object)
+
+```
+FastJSON.write("config", "world_season",
+    List.of(
+        "time", "season","snowy", "rainy"
+    ),
+    List.of(
+        "early", "spring", false, true
+    ));
+```
+```
+{
+  "time" : "early",
+  "season" : "spring",
+  "snowy" : false,
+  "rainy" : true
+}
+```
+
+### Read
+There are some by default values types, but also can get a Object.
+
+![image](https://github.com/user-attachments/assets/82e9a457-29b4-4bd5-ad18-0a93292d7b2d)
+
+Only select an specific key of the json file and use its type of value to select the correct read method
+```
+BP.LOG.info(
+    FastJSON.readString("config", "world_season", "season")
+);
+```
+
+![image](https://github.com/user-attachments/assets/6e8a7acf-7e68-442b-8fa9-8c34fc2ffcaa)
+
+### Replace 
+
+You must give a list of a value with dedicated methods, for more precision, or with default replace method for diferent types of values in the same call
+
+![image](https://github.com/user-attachments/assets/4a95f841-353d-4f90-a795-73023e425f93)
+
+```
+//Single value types
+
+FastJSON.replace("config", "world_season",
+    List.of(
+        "season"
+    ),
+    List.of(
+        "summer")
+    );
+
+//Multiple value types
+
+FastJSON.replace("config", "world_season",
+    List.of(
+        "time", "rainy"
+    ),
+    List.of(
+        "mid", false)
+);
+```
+
+
+## Object nesting
+Lists must be writen into a simple write method, for the time it can't be writen without it.
+
+Also they are a list of String-key and Object-value.
+
+in this case "feature" is asigned to the .writeNestedObject, and it containing both lists.
+
+
+In the basics "```FastJSON.writeNestedObject(List.of("ice", "temperature"),List.of(false, Temperature.HOT))```" is taken as a entire Object, same for lists
+
+
+**It supports custom Enums and need to be readed as Objects**
+
+```
+FastJSON.write("config", "world_season",
+    List.of(
+        "time", "season","snowy", "rainy", "feature"
+    ),
+    List.of(
+        "early", "spring", false, true, FastJSON.writeNestedObject(
+            List.of("ice", "temperature"),
+            List.of(false, Temperature.HOT)) //Temperature as Enum example
+    )
+);
+```
+
+## Listed values
+
+It just creates a listof objects, in this case its asigned to "summer_flowers"
+```
+FastJSON.write("config", "world_season",
+    List.of(
+        "time", "season","snowy", "rainy", "features", "summer_flowers"
+    ),
+    List.of(
+        "early", "spring", false, true,
+        FastJSON.writeNestedObject(
+            List.of("ice", "temperature"),
+            List.of(false, Temperature.HOT)), //Temperature as Enum example
+        FastJSON.writeList(
+            List.of("blazing_sunflower","solar_dahlia", "fiery_lotus"))
+    )
+);
+```
+
+![image](https://github.com/user-attachments/assets/dc573de1-f523-4a74-a601-5245cad66aaf)
+
+## Replace nested and listed Objects
+it needs to be called separately, and giving path and file name, 
+```
+FastJSON.replaceNestedValue("config","world_season", "features", "temperature", Temperature.WARM);
+```
+![image](https://github.com/user-attachments/assets/c7312673-8c2e-4978-89c6-004df600e229)
+
+This reads all the content of the list
+```
+FastJSON.readList("config", "world_season", "summer_flowers");
+```
+
+## Delete
+
+It isn't hard to realize what id actualy does, just delete a file.
+
+**Make you sure, another process don't use the file or it may give error**
+```
+FastJSON.delete("config", "world_seasons");
+```
+
+Any upgrade, request for addition
+
+
+
+
