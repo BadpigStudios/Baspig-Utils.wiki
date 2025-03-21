@@ -129,7 +129,7 @@ FastJSON.readList("config", "world_season", "summer_flowers");
 
 ## Delete
 
-It isn't hard to realize what id actualy does, just delete a file.
+It isn't hard to realize what it actualy does, just delete a file.
 
 **Make you sure, another process don't use the file or it may give error**
 ```
