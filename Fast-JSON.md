@@ -3,6 +3,11 @@ It's a easy way to -write, -replace(only for values) and -delete JSON files
 
 ### It's important to check that the keys and values ​​are assigned correctly.
 
+!An important point is that all the key routing is splitted by dots!
+"sound.id.namespace"
+"position.x"
+"season.summer"
+
 ### Write 
 
 You can create a json file just asigning a list of String values for key names, and a variable list for its value (String, Int, Boolean, Object)
@@ -40,11 +45,7 @@ BP.LOG.info(
 ![image](https://github.com/user-attachments/assets/6e8a7acf-7e68-442b-8fa9-8c34fc2ffcaa)
 
 ### Replace 
-
-You must give a list of a value with dedicated methods, for more precision, or with default replace method for diferent types of values in the same call
-
-![image](https://github.com/user-attachments/assets/4a95f841-353d-4f90-a795-73023e425f93)
-
+There is only one replace that use Objects(String, int, boolea, ...)
 ```
 //Single value types
 
@@ -73,10 +74,10 @@ Lists must be writen into a simple write method, for the time it can't be writen
 
 Also they are a list of String-key and Object-value.
 
-in this case "feature" is asigned to the .writeNestedObject, and it containing both lists.
+in this case "feature" is asigned to the .nestObject, and it containing both lists.
 
 
-In the basics "```FastJSON.writeNestedObject(List.of("ice", "temperature"),List.of(false, Temperature.HOT))```" is taken as a entire Object, same for lists
+In the basics "```FastJSON.nestObject(List.of("ice", "temperature"),List.of(false, Temperature.HOT))```" is taken as a entire Object, same for lists
 
 
 **It supports custom Enums and need to be readed as Objects**
@@ -87,7 +88,7 @@ FastJSON.write("config", "world_season",
         "time", "season","snowy", "rainy", "feature"
     ),
     List.of(
-        "early", "spring", false, true, FastJSON.writeNestedObject(
+        "early", "spring", false, true, FastJSON.nestObject(
             List.of("ice", "temperature"),
             List.of(false, Temperature.HOT)) //Temperature as Enum example
     )
@@ -104,7 +105,7 @@ FastJSON.write("config", "world_season",
     ),
     List.of(
         "early", "spring", false, true,
-        FastJSON.writeNestedObject(
+        FastJSON.nestObject(
             List.of("ice", "temperature"),
             List.of(false, Temperature.HOT)), //Temperature as Enum example
         FastJSON.writeList(
@@ -118,7 +119,7 @@ FastJSON.write("config", "world_season",
 ## Replace nested and listed Objects
 it needs to be called separately, and giving path and file name, 
 ```
-FastJSON.replaceNestedValue("config","world_season", "features", "temperature", Temperature.WARM);
+FastJSON.replace("config","world_season", "features.temperature", Temperature.WARM);
 ```
 ![image](https://github.com/user-attachments/assets/c7312673-8c2e-4978-89c6-004df600e229)
 
