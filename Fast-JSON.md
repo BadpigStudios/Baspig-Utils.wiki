@@ -30,6 +30,23 @@ FastJSON.write("config", "world_season",
   "rainy" : true
 }
 ```
+Also this has an enumerator to change write method behavior
+```
+UPDATE,
+ADD,
+REPLACE,
+ADD_AND_UPDATE,
+NOTHING
+```
+```
+FastJSON.write("config", "world_season",
+    List.of(
+        "time", "season","snowy", "rainy"
+    ),
+    List.of(
+        "early", "spring", false, true
+    ), UpdateMode.UPDATE); ///This is how write will behave 
+```
 
 ### Read
 There are some by default values types, but also can get a Object.
