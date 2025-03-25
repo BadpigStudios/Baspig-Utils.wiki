@@ -47,6 +47,18 @@ EasyJSON.write("config", "world_season",
         "early", "spring", false, true
     ), UpdateMode.UPDATE); ///This is how write will behave 
 ```
+### Write and Encrypt
+
+There is a low level encrypter, just change "write" to "write_encrypt" and add a String as the key or password for the file, compatible with the past write methods
+```
+EasyJSON.write_encrypt("config", "world_season",
+    List.of(
+        "time", "season","snowy", "rainy"
+    ),
+    List.of(
+        "early", "spring", false, true
+    ), UpdateMode.UPDATE, "encrypt_key");
+```
 
 ### Read
 There are some by default values types, but also can get a Object.
