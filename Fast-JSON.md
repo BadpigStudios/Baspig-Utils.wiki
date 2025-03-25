@@ -3,9 +3,9 @@ It's a easy way to -write, -replace(only for values) and -delete JSON files
 
 ### It's important to check that the keys and values ​​are assigned correctly.
 
-!An important point is that all the key routing is splitted by dots!
-"sound.id.namespace"
-"position.x"
+!An important point is that all the key routing is splitted by dots! <p>
+"sound.id.namespace" <p>
+"position.x"<p>
 "season.summer"
 
 ### Write 
