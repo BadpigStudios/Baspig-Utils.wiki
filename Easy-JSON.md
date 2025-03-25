@@ -14,7 +14,7 @@ You can create a json file just asigning a list of String values for key names, 
 It doesn't replace the file by default.
 
 ```
-FastJSON.write("config", "world_season",
+EasyJSON.write("config", "world_season",
     List.of(
         "time", "season","snowy", "rainy"
     ),
@@ -39,7 +39,7 @@ ADD_AND_UPDATE,
 NOTHING
 ```
 ```
-FastJSON.write("config", "world_season",
+EasyJSON.write("config", "world_season",
     List.of(
         "time", "season","snowy", "rainy"
     ),
@@ -56,7 +56,7 @@ There are some by default values types, but also can get a Object.
 Only select an specific key of the json file and use its type of value to select the correct read method
 ```
 BP.LOG.info(
-    FastJSON.readString("config", "world_season", "season")
+    EasyJSON.readString("config", "world_season", "season")
 );
 ```
 
@@ -67,7 +67,7 @@ There is only one replace that use Objects(String, int, boolea, ...)
 ```
 //Single value types
 
-FastJSON.replace("config", "world_season",
+EasyJSON.replace("config", "world_season",
     List.of(
         "season"
     ),
@@ -77,7 +77,7 @@ FastJSON.replace("config", "world_season",
 
 //Multiple value types
 
-FastJSON.replace("config", "world_season",
+EasyJSON.replace("config", "world_season",
     List.of(
         "time", "rainy"
     ),
@@ -95,18 +95,18 @@ Also they are a list of String-key and Object-value.
 in this case "feature" is asigned to the .nestObject, and it containing both lists.
 
 
-In the basics "```FastJSON.nestObject(List.of("ice", "temperature"),List.of(false, Temperature.HOT))```" is taken as a entire Object, same for lists
+In the basics "```EasyJSON.nestObject(List.of("ice", "temperature"),List.of(false, Temperature.HOT))```" is taken as a entire Object, same for lists
 
 
 **It supports custom Enums and need to be readed as Objects**
 
 ```
-FastJSON.write("config", "world_season",
+EasyJSON.write("config", "world_season",
     List.of(
         "time", "season","snowy", "rainy", "feature"
     ),
     List.of(
-        "early", "spring", false, true, FastJSON.nestObject(
+        "early", "spring", false, true, EasyJSON.nestObject(
             List.of("ice", "temperature"),
             List.of(false, Temperature.HOT)) //Temperature as Enum example
     )
@@ -117,16 +117,16 @@ FastJSON.write("config", "world_season",
 
 It just creates a listof objects, in this case its asigned to "summer_flowers"
 ```
-FastJSON.write("config", "world_season",
+EasyJSON.write("config", "world_season",
     List.of(
         "time", "season","snowy", "rainy", "features", "summer_flowers"
     ),
     List.of(
         "early", "spring", false, true,
-        FastJSON.nestObject(
+        EasyJSON.nestObject(
             List.of("ice", "temperature"),
             List.of(false, Temperature.HOT)), //Temperature as Enum example
-        FastJSON.writeList(
+        EasyJSON.writeList(
             List.of("blazing_sunflower","solar_dahlia", "fiery_lotus"))
     )
 );
@@ -137,13 +137,13 @@ FastJSON.write("config", "world_season",
 ## Replace nested and listed Objects
 it needs to be called separately, and giving path and file name, 
 ```
-FastJSON.replace("config","world_season", "features.temperature", Temperature.WARM);
+EasyJSON.replace("config","world_season", "features.temperature", Temperature.WARM);
 ```
 ![image](https://github.com/user-attachments/assets/c7312673-8c2e-4978-89c6-004df600e229)
 
 This reads all the content of the list
 ```
-FastJSON.readList("config", "world_season", "summer_flowers");
+EasyJSON.readList("config", "world_season", "summer_flowers");
 ```
 
 ## Delete
@@ -152,7 +152,7 @@ It isn't hard to realize what it actualy does, just delete a file.
 
 **Make you sure, another process don't use the file or it may give error**
 ```
-FastJSON.delete("config", "world_seasons");
+EasyJSON.delete("config", "world_seasons");
 ```
 
 Any upgrade, request for addition
