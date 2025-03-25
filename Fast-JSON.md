@@ -10,7 +10,8 @@ It's a easy way to -write, -replace(only for values) and -delete JSON files
 
 ### Write 
 
-You can create a json file just asigning a list of String values for key names, and a variable list for its value (String, Int, Boolean, Object)
+You can create a json file just asigning a list of String values for key names, and a variable list for its value (String, Int, Boolean, Object).
+It doesn't replace the file by default.
 
 ```
 FastJSON.write("config", "world_season",
