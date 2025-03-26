@@ -86,7 +86,6 @@
 ### Explosive - both Item/Block
 ```
 -tnt
--tag:beds
 -respawn_anchor
 ```
 
