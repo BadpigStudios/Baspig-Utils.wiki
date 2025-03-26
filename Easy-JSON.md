@@ -60,6 +60,8 @@ EasyJSON.write_encrypt("config", "world_season",
     ), UpdateMode.UPDATE, "encrypt_key");
 ```
 
+This is also compatible with read and replace methods, just put the same key you used to encrypt it.
+
 ### Read
 There are some by default values types, but also can get a Object.
 
