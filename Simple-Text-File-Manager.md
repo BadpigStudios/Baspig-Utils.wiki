@@ -1,20 +1,5 @@
 # This is a fast and easy way of create text file content - ¡in-dev!
 
-### Create text file
-```
-String fileName = "world_season";
-
-TextFile.create(fileName); //"config/" folder by default
-```
-
-### Create text file with path
-```
-String path = "config/baspig_utils";
-String fileName = "world_season";
-
-TextFile.create(path, fileName);
-```
-
 
 ### Write text file
 ```
@@ -51,5 +36,20 @@ String fileName = "world_season";
 
 Baspig_utils.LOGGER.info(
         TextFile.read(path, fileName)
+);
+```
+
+### Delete
+```
+String fileName = "world_season";
+TextFile.delete(fileName);
+);
+```
+
+### Delete with Path
+```
+String path = "world_season";
+String fileName = "world_season";
+TextFile.delete(path, fileName);
 );
 ```
