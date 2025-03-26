@@ -1,5 +1,5 @@
 # Easy JSON management
-It's a easy way to -write, -replace(only for values) and -delete JSON files
+It's a easy way to -write, -replace(only for values) and -delete JSON files / This feature is slower than manually manage the json system.
 
 ### It's important to check that the keys and values ​​are assigned correctly.
 
