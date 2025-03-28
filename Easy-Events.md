@@ -1,5 +1,16 @@
 ## Block Events
 
+### nextBlockIs
+It returns true if the mentioned block is detected in all directions.
+
+
+```
+BlockEvents.nextBlockIs(
+        world, pos, 
+        block);
+
+```
+
 ### onBlockDestroyed
 It needs a Block, Item, and Tag for the tool.
 
