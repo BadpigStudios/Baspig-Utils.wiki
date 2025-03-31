@@ -1,7 +1,7 @@
 ## About
 It's an 3D class to manage coordinates offset.
 
-It's to basic for now.
+It's to basic for now, but it adds random offset between values.
 
 ### Instantiate
 ```
