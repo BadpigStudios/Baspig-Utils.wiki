@@ -1,13 +1,96 @@
-## Block Events
+# Block Events
+
+
+### spawnParticles
+It spawn a cube of particles around the block with a custom velocity and direction.
+```
+BlockEvents.spawnParticles(
+    world,                          // World where the particles will spawn
+    ParticleTypes.FLAME,            // Type of particle to add
+    position,                       // Block position of the center of the particles or the block
+    10,                             // Amount of particles per tick to spawn
+    2,                              // Size of the particle area, (.9... or less for inside the block, 1.1... or more for outside the block)
+    ParticleVelocityType.DOWNWARD,  // It is the velocity type, you must select which velocity and direction you want, 
+                                       also you can put a custom velocity, if no custom selected the velocity parameter will be ignored.
+    0,  //X custom velocity             
+    0,  //Y custom velocity
+    0); //Z custom velocity
+                               
+```
+
+### spawnParticles
+It spawn a cube of particles around the block.
+```
+BlockEvents.spawnParticles(
+    world,                  // World where the particles will spawn
+    ParticleTypes.FLAME,    // Type of particle to add
+    position,               // Block position of the center of the particles or the block
+    10,                     // Amount of particles per tick to spawn
+    2);                     // Size of the particle area, 
+                               (.9... or less for inside the block, 1.1... or more for outside the block)
+```
+
+### spawnShapeParticles
+It creates a shape around the given block position.
+
+There is a list of shapes compatible with it:
+```
+CUBE,
+CUBE_OUTLINE,
+
+SQUARE,
+SQUARE_OUTLINE,
+
+CIRCLE,
+CIRCLE_OUTLINE,
+
+CYLINDER,
+CYLINDER_OUTLINE,
+
+SPHERE,
+SPHERE_OUTLINE
+```
+
+```
+ParticleSettings particleSettings =
+    new ParticleSettings(
+        ParticleTypes.FLAME,        // Particle effect.
+        position,                   // Block position.
+        ShapeType.CYLINDER_OUTLINE, // Shape of the particles.
+        400,                        // Amount of particles per tick.
+        2,                          // Radius of the shape.
+        1,                          // Height of the shape, only affects CYLINDER and CYLINDER_OUTLINE, "can be omitted".
+        new Offset(                 // Offset of the shape, more to the right? or down? You decide, "can be omitted".
+            0,   //X
+            0,   //Y
+            0)); //Z
+
+BlockEvents.spawnShapeParticles(world, particleSettings);
+```
+"can be omitted". It means that the call will work without these parameters and still work if only want one of both.
+
+Also you can call it all together in one line.
+```
+BlockEvents.spawnShapeParticles(world, new ParticleSettings(ParticleTypes.FLAME, position, ShapeType.CYLINDER_OUTLINE, 400, 2, 1, new Offset(0, 0, 0)));
+```
+
+### nextBlockIsExcept
+It returns true if the mentioned block isn't detected in all directions. Also it have an Direction parameter.
+
+```
+BlockEvents.nextBlockIsExcept(
+        world, pos, 
+        block, Direction.DOWN); //Direcion is optional
+
+```
 
 ### nextBlockIs
-It returns true if the mentioned block is detected in all directions.
-
+It returns true if the mentioned block is detected in all directions. Also it have an Direction parameter.
 
 ```
 BlockEvents.nextBlockIs(
         world, pos, 
-        block);
+        block, Direction.DOWN); //Direcion is optional
 
 ```
 
@@ -82,7 +165,7 @@ boolean set_slippery_ground =
 ///the same in the world and block pos
 ```
 
-## Item Events
+# Item Events
 ### createWorldItem
 ```
 ItemEvents.createWorldItem(
@@ -105,7 +188,7 @@ ItemEvents.removeItemInHand(
         (byte) 64); //As "byte" you can remove the entire stack
 ```
 
-## Item Events
+# Entity Events
 ### spawnItemOnEntityDeath
 Similar arguments like "onBlockDestroyed"
 ```
