@@ -5,6 +5,7 @@ With this class you can create Item and Blocks in a easier way.
 There is a list of what stuff can be registered:
  - Blocks
  - Items
+ - Entities-BETA
 
 First, create your class. ModItems in this case.
 
@@ -55,3 +56,21 @@ RegisterExecuter.register("your mod Id", ModBlocks.class);
 
 RegisterExecuter.initializeAll("your mod Id"); // And here we initialize the registration process.
 ```
+
+There are some extra examples:
+```
+public static final Block CUSTOM_BLOCK = BPuRegister.block("yourModId","custom_block")
+            .settings(AbstractBlock.Settings.create().strength(2.0f, 3.0f))
+            .requiresTool()
+            .sounds(BlockSoundGroup.WOOD)
+            .withItem(new Item.Settings().maxCount(16))
+            .register();
+
+public static final EntityType<MyEntity> CUSTOM_ENTITY = BPuRegister.entity(Baspig_utils.MOD_ID, "custom_entity", MyEntity::new, 0.6f, 1.8f)
+            .spawnGroup(SpawnGroup.CREATURE)
+            .fireImmune()
+            .trackRangeBlocks(80)
+            .trackedUpdateRate(3)
+            .register();
+```
+
