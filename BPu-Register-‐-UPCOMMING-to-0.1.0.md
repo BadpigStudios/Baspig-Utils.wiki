@@ -2,7 +2,7 @@
 
 With this class you can create Item and Blocks in a easier way.
 
-First, create your class. ModBlocks in this case.
+First, create your class. ModItems in this case.
 
 Write a constructor of your class, call the super class, give it your mod Id and override the "registerThis()" method of the extended superclass.
 ```
