@@ -2,7 +2,9 @@
 
 With this class you can create Item and Blocks in a easier way.
 
-There is a list of what stuff can be registered
+There is a list of what stuff can be registered:
+ - Blocks
+ - Items
 
 First, create your class. ModItems in this case.
 
