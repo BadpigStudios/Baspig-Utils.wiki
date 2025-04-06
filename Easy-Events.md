@@ -1,5 +1,26 @@
 # Block Events
+Some events need to be instanciated first 
+``` 
+BlockEvents blockEvents = new BlockEvents(MOD_ID); 
+```
+that events have "- Instance".
+And others just call as static methods
 
+### addEntityOnBreak
+This adds an entity when a block is broken.
+```
+blockEvents.addEntityOnBreak(
+    Blocks.GRASS_BLOCK, 
+    EntityType.ARROW, 
+    ExtraItemTags.WOODEN_SHOVEL_TOOL_LEVEL, //Item tag
+    50, // optional change to add the entities, by default 100%
+    2); // optiona  amount of entities, by default 1
+```
+
+### explodeOnBreak - Instance
+```
+blockEvents.explodeOnBreak(Blocks.GRASS_BLOCK, 5.0F, ExtraItemTags.NO_TOOL_LEVEL);
+```
 
 ### spawnParticles
 It spawn a cube of particles around the block with a custom velocity and direction.
@@ -94,12 +115,12 @@ BlockEvents.nextBlockIs(
 
 ```
 
-### onBlockDestroyed
+### onBlockDestroyed - Instance
 It needs a Block, Item, and Tag for the tool.
 
 Also you can specify _drop_, _chance_, _amount_ and _minDrop_. And _randomDrops_ for dropping random amount of items between _amount_ and _minDrop_
 ```
-BlockEvents.onBlockDestroyed(
+blockEvents.onBlockDestroyed(
 
     /// Required arguments
     Blocks.BONE_BLOCK,
@@ -138,6 +159,17 @@ BlockEvents.explode(
     explosionPower,
     createFire, replaceSourceBlockWithAir,
     World.ExplosionSourceType.BLOCK);
+```
+
+### explodeOnBreak - Instance
+This creates and explotion when a block is broken.
+
+```
+BlockEvents.explodeOnBreak (
+    world, 
+    pos, 
+    explosionPower, 
+    createFire);
 ```
 
 ### isRaining
