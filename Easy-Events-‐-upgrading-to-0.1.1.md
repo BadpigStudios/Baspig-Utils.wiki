@@ -11,7 +11,7 @@ If you try to create two events to one block using the same Reference ID and Mod
 
 ***
 
-### deleteEvent
+### deleteEvent - Instance
 It will delete an specific or any event related to your Mod ID, Reference ID and Block.
 ```
 BlockEvents blockEvents = new BlockEvents(MOD_ID, "my_reference_string"); 
@@ -23,6 +23,18 @@ blockEvents.deleteEvent(Blocks.AMETHYST_BLOCK, BlockEvents.RemoveEvent.AddEntity
 Also can delete any event related to it 
 ```
 blockEvents.deleteEvent(Blocks.AMETHYST_BLOCK, BlockEvents.RemoveEvent.Any); //Deletes any event
+```
+
+### playSoundOnBreak - Instance
+The sound to play when the block is destroyed
+```
+blockEvents.playSoundOnBreak(
+    Blocks.DIAMOND_BLOCK, 
+    SoundEvents.UI_BUTTON_CLICK.value(), 
+    SoundCategory.BLOCKS,
+    ExtraItemTags.NO_TOOL_LEVEL, 
+    100f,  //Rate
+    1);   //Volume
 ```
 
 ### addEntityOnBreak
