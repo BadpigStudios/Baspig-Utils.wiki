@@ -1,10 +1,29 @@
 # Block Events
 Some events need to be instanciated first 
 ``` 
-BlockEvents blockEvents = new BlockEvents(MOD_ID); 
+BlockEvents blockEvents = new BlockEvents(MOD_ID, "my_reference_string"); 
 ```
-that events have "- Instance".
-And others just call as static methods
+That events have "- Instance".
+And others just call as static methods.
+
+> [!NOTE]
+If you try to create two events to one block using the same Reference ID and Mod ID, it will be overwriten by the last event you register
+
+***
+
+### deleteEvent
+It will delete an specific or any event related to your Mod ID, Reference ID and Block.
+```
+BlockEvents blockEvents = new BlockEvents(MOD_ID, "my_reference_string"); 
+
+blockEvents2.addEntityOnBreak(Blocks.AMETHYST_BLOCK, EntityType.BLAZE, ExtraItemTags.NO_TOOL_LEVEL); //Register the event
+
+blockEvents.deleteEvent(Blocks.AMETHYST_BLOCK, BlockEvents.RemoveEvent.AddEntityOnBreak); //Deletes the specific event
+```
+Also can delete any event related to it 
+```
+blockEvents.deleteEvent(Blocks.AMETHYST_BLOCK, BlockEvents.RemoveEvent.Any); //Deletes any event
+```
 
 ### addEntityOnBreak
 This adds an entity when a block is broken.
