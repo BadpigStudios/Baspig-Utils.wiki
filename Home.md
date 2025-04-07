@@ -5,22 +5,19 @@
   * Sound source object - A point of the world that will play a sound
 
   * More Easier:
-
     - Creative inventory tab creation.
-
     - Trim pattern addition.
-
     - Block, entity and Item events (new events will be added)
-
     - Gui texture renderer (to be used on render methods with DrawContext, commonly mixins)
-
     - Simple TXT and JSON file management.
-
-    - Client Info - In-dev.
-
-    - Dimension Data - In-dev.
-
-    - Offset Object - in-dev.
+  * Extra log actions
+  * More utility classes:
+    - ClientInfo,
+    - DimensionInfo,
+    - Offset, [BlockPos]
+    - ReturnType, [Enum]
+    - ConsoleColors,
+    - GeneralUtils.
 
   * Some extra tags (new tags will be added)
 
