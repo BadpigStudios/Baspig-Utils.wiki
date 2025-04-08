@@ -6,11 +6,6 @@ BlockEvents blockEvents = new BlockEvents(MOD_ID, "my_reference_string");
 That events have "- Instance".
 And others just call as static methods.
 
-> [!NOTE]
-If you try to create two events to one block using the same Reference ID and Mod ID, it will be overwriten by the last event you register
-
-***
-
 ### deleteEvent - Instance
 It will delete an specific event related to your Mod ID, Reference ID and Block.
 ```
@@ -247,7 +242,8 @@ ItemEvents.removeItemInHand(
 ```
 
 # Entity Events
-### spawnItemOnEntityDeath
+
+### spawnItemOnEntityDeath - Instance
 Similar arguments like "onBlockDestroyed"
 ```
 EntityEvents.spawnItemOnEntityDeath(EntityType.CREEPER,
@@ -257,4 +253,14 @@ EntityEvents.spawnItemOnEntityDeath(EntityType.CREEPER,
 EntityEvents.spawnItemOnEntityDeath(EntityType.CREEPER,
         Items.DIAMOND, 50, 2, true, 1);
 
+```
+
+### spawnEntityOnDeath
+```
+entityEvents.spawnEntityOnDeath(EntityType.SPIDER, //Entity that dies
+        EntityType.CREPPER, //Entity to spawn
+        100, //Chance to spawn the new entity
+        5, //Amount of entities
+        true, //If true, randomly spawn between the previous amount to cero or the next argument
+        2);// min amount of entities to spawn
 ```
