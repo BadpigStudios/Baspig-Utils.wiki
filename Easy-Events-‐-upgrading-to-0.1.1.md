@@ -243,6 +243,8 @@ ItemEvents.removeItemInHand(
 
 # Entity Events
 
+Entity events also can be instantiated and has own static events
+
 ### spawnItemOnEntityDeath - Instance
 Similar arguments like "onBlockDestroyed"
 ```
