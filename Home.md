@@ -1,4 +1,4 @@
-# Welcome to the _Baspig Utils_ wiki!
+# Welcome to the _Baspig Utils_ wiki! - lightly outdated
 
 ## This mod library adds some functionality.
     
