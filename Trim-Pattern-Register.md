@@ -1,6 +1,6 @@
 ## The library simplifies how the trim desing is register, but NOT how the ITEM is register
 
-🔧 This is how you must declare your item, replacing NAME by your trim name (The full constant name can be shorter):
+🔧 This is how you must declare your item, replacing NAME by your trim name (The full var name can be shorter):
 ```
 public static final Item NAME_ARMOR_TRIM_SMITHING_TEMPLATE = register(
        SmithingTemplateItem::of, //Setting of the item type
