@@ -5,7 +5,7 @@
 public static final Item NAME_ARMOR_TRIM_SMITHING_TEMPLATE = register(
        SmithingTemplateItem::of, //Setting of the item type
        new Item.Settings()
-               .rarity(Rarity.UNCOMMON) //Example propertie of the item, as you know you can add that from here
+               .rarity(Rarity.UNCOMMON) //Example property of the item, as you know you can add that from here
                .registryKey(RegistryKey.of(
                     Registries.ITEM.getKey(), 
                     Identifier.of(YOUR_MOD_ID, 
