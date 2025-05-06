@@ -78,10 +78,10 @@ Now create a two folder as it says in the previus code ```your_mod:trims/entity/
 To both folders put the respective files, they need the same name, let's take a minecraft's default pattern as example:
 
 humanoid:
-![bolt](https://github.com/user-attachments/assets/d8390002-e0eb-4c40-8765-28693b8623fb)
+![bolt](https://media.discordapp.net/attachments/1369125112766398524/1369125641621999706/snout2.png?ex=681ab91e&is=6819679e&hm=eaeab739aa1b44ab659b9d23e7ea5591a481ebc72893282e29c81362c5b86246&=&format=webp&quality=lossless)
 
 humanoid_leggings:
-![bolt](https://github.com/user-attachments/assets/b99f63ec-801e-433e-a0cb-769293260299)
+![bolt](https://media.discordapp.net/attachments/1369125112766398524/1369125641621999706/snout2.png?ex=681ab91e&is=6819679e&hm=eaeab739aa1b44ab659b9d23e7ea5591a481ebc72893282e29c81362c5b86246&=&format=webp&quality=lossless)
 
 Next we need to create some more folders ```data/your_mod/trim_pattern/``` and put a json file with the name of you pattern ```name.json```
 
